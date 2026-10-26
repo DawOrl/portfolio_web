@@ -986,6 +986,89 @@ const rawCvData = {
     },
 
     {
+      slug: "zawodnik-kra",
+      title: "Mikołaj „Kra” Domański - strona zawodnika MMA",
+      category: "Landing page",
+      kind: "demo" as const,
+      year: "2026",
+      client: "Projekt autorski (demo)",
+      tagline:
+        "Kinowa strona marki osobistej zawodnika MMA: przewijanie prowadzi tunelem do klatki, potem rekord walk, oferta dla sponsorów i licznik do gali.",
+      problem:
+        "Zawodnicy sportów walki budują markę głównie w social mediach, gdzie sponsor widzi pojedyncze posty, a nie całą historię i ofertę. Brakuje miejsca, które w kilka minut pokazuje, kim jest zawodnik, jakie ma wyniki, co może dać partnerowi i kiedy walczy następnym razem.",
+      solution:
+        "Zaprojektowałem stronę jak krótki film w siedmiu scenach, ze scenariuszem rozpisanym przed pierwszą linią kodu. Zamiast typowej czerni z czerwienią świat marki to zimny, mglisty Bałtyk i jeden kolor z życia zawodnika: pomarańcz ratunkowy. Hero to pętla wideo i motto w dwóch głosach (spokojna kursywa i ciężki krój). Kulminacją jest wejście do klatki: przewijanie przesuwa 121 klatek wideo tunelu pod trybunami, obraz wybiela się światłem areny, a z boku zatrzaskują się drzwi klatki wyrenderowane w Blenderze. Dalej rekord jak karta gali, oferta dla sponsorów, licznik do walki o pas i formularz do menedżera. Wszystkie zdjęcia i wideo powstały na potrzeby projektu (fal.ai) z jednym portretem referencyjnym, więc na każdym kadrze jest ta sama twarz, i przeszły przez jedną gradację kolorów. Przy ograniczonym ruchu strona składa się w spokojny, statyczny montaż.",
+      result:
+        "Sponsor w kilka minut poznaje historię, wyniki i zasięgi zawodnika, a kontakt w sprawie współpracy czeka na końcu tej samej opowieści. Wzorzec dla każdej marki osobistej: sportowca, trenera, artysty.",
+      stack: ["Next.js", "React", "TypeScript", "Tailwind CSS", "GSAP", "Lenis", "Blender"],
+      scope: [
+        "Scenariusz i projekt UI",
+        "Animacje przewijania",
+        "Sekwencja wideo na canvasie",
+        "Zdjęcia i wideo AI",
+        "Render 3D (Blender)",
+        "Formularz współpracy",
+      ],
+      cover: "/projects/zawodnik-kra/desktop.png",
+      gallery: [
+        "/projects/zawodnik-kra/desktop.png",
+        "/projects/zawodnik-kra/mobile.png",
+      ],
+      features: [
+        {
+          src: "/projects/zawodnik-kra/features/port-pochodzenie.webp",
+          alt: "Scena portu: akapity o dzieciństwie zawodnika, zdjęcie kutra WŁA-14 przy zamglonym nabrzeżu, nachodzące na nie zdjęcie hali z workiem treningowym, w tle szablonowy napis WŁA-14 i kursywą zdanie o pseudonimie Kra",
+          caption:
+            "Zanim padnie słowo „sponsoring”, strona opowiada, skąd jest zawodnik i skąd wziął się pseudonim.",
+          step: "challenge",
+          device: "desktop",
+        },
+        {
+          src: "/projects/zawodnik-kra/features/tunel-plansza.webp",
+          alt: "Kadr z tunelu pod trybunami: zawodnik w pomarańczowej bluzie idzie tyłem do kamery między dwoma ludźmi z narożnika ku białemu światłu areny, po prawej napis „Dziewięćdziesiąt sekund. Tyle trwa droga do klatki.”",
+          caption:
+            "Przewijanie prowadzi kamerę tunelem do klatki: 121 klatek wideo na canvasie i plansze jak w filmie.",
+          step: "solution",
+          device: "desktop",
+        },
+        {
+          src: "/projects/zawodnik-kra/features/drzwi-klatki.webp",
+          alt: "Biel areny przykryta czarną siatką klatki MMA z wyściełanym słupkiem z pomarańczową lamówką po lewej i górną poręczą",
+          caption:
+            "Na końcu tunelu drzwi klatki zatrzaskują się z drgnięciem kadru: siatka to proceduralny render z Blendera.",
+          step: "solution",
+          device: "desktop",
+        },
+        {
+          src: "/projects/zawodnik-kra/features/tunel-telefon.webp",
+          alt: "Tunel na telefonie: pionowy kadr zawodnika w pomarańczowej bluzie z kapturem idącego ku światłu, na dole napis „Sobota, 22:40. Tunel pod trybunami.”",
+          caption:
+            "Na telefonie scena ma własny, pionowy kadr i krótszą drogę przewijania.",
+          step: "solution",
+          device: "mobile",
+        },
+        {
+          src: "/projects/zawodnik-kra/features/rekord-walk.webp",
+          alt: "Rekord na ciemnym tle: zestawienie parametrów zawodnika, tabela ostatnich walk z wynikami W i L, metodą i rundą oraz zdjęcie z ręką uniesioną w klatce",
+          caption:
+            "Rekord podany jak karta gali: tabela walk, sposoby zwycięstw i parametry zawodnika w jednym miejscu.",
+          step: "solution",
+          device: "desktop",
+        },
+        {
+          src: "/projects/zawodnik-kra/features/licznik-telefon.webp",
+          alt: "Pomarańczowa scena na telefonie: napis „13.03.2027. Gdańsk. Pas.”, opis gali, licznik 138 dni do walki i postać zawodnika w gardzie",
+          caption:
+            "Licznik do walki o pas i formularz do menedżera domykają historię konkretnym terminem i kontaktem.",
+          step: "result",
+          device: "mobile",
+        },
+      ] as const,
+      githubUrl: "",
+      liveUrl: "",
+      featured: false,
+    },
+    {
       slug: "kalkulator-wyceny",
       title: "Kalkulator wyceny strony www - wizard",
       category: "Aplikacja & automatyzacja",
