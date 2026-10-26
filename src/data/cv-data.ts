@@ -1064,8 +1064,8 @@ const rawCvData = {
           device: "mobile",
         },
       ] as const,
-      githubUrl: "",
-      liveUrl: "",
+      githubUrl: "https://github.com/DawOrl/zawodnik-kra",
+      liveUrl: "https://zawodnik-kra.vercel.app/",
       featured: false,
     },
     {

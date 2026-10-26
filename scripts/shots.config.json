@@ -39,6 +39,10 @@
     {
       "slug": "worksmart",
       "url": "https://work-smart-frontend.vercel.app/"
+    },
+    {
+      "slug": "zawodnik-kra",
+      "url": "https://zawodnik-kra.vercel.app/"
     }
   ]
 }
