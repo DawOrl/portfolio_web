@@ -95,7 +95,7 @@
   transform: rotateX(-90deg) translateZ(calc(var(--brand-size) * 0.5));
 }
 
-@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+@media (hover: hover) and (pointer: fine) {
   .brand-block-solid {
     transition: transform 0.65s cubic-bezier(0.2, 0.7, 0.2, 1);
   }

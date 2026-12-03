@@ -84,20 +84,6 @@
     text-rendering: optimizeLegibility;
   }
 
-  /* Wyłączenie smooth-scroll i nadmiarowych animacji dla osób z preferencją ograniczenia ruchu */
-  @media (prefers-reduced-motion: reduce) {
-    html {
-      scroll-behavior: auto;
-    }
-    *,
-    *::before,
-    *::after {
-      animation-duration: 0.01ms !important;
-      animation-iteration-count: 1 !important;
-      transition-duration: 0.01ms !important;
-    }
-  }
-
   /* Zaznaczanie tekstu */
   ::selection {
     background: color-mix(in oklab, var(--primary) 30%, transparent);
@@ -1393,24 +1379,6 @@ em {
     border-color: var(--border);
   }
 }
-@media (prefers-reduced-motion: reduce) {
-  .action svg,
-  .text-link svg,
-  .nav-contact svg,
-  .contact-submit svg,
-  .library-invitation > svg,
-  .library-filter {
-    transition: none;
-  }
-  .action:hover svg,
-  .text-link:hover svg,
-  .nav-contact:hover svg,
-  .contact-submit:hover:not(:disabled) svg,
-  .contact-submit:active:not(:disabled),
-  .library-invitation:hover > svg {
-    transform: none;
-  }
-}
 
 /* Signature specimen: the mark, its construction and its final form. */
 .hero-title-wrap h1 {
@@ -2584,10 +2552,8 @@ em {
   line-height: var(--leading-ui);
   font-weight: var(--weight-ui);
 }
-@media (prefers-reduced-motion: no-preference) {
-  .contact-submit:active:not(:disabled) {
-    transform: scale(0.99);
-  }
+.contact-submit:active:not(:disabled) {
+  transform: scale(0.99);
 }
 .contact-submit:disabled {
   opacity: 0.6;

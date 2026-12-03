@@ -111,15 +111,3 @@
     top: 18px;
   }
 }
-@media (prefers-reduced-motion: reduce) {
-  .project-motion-preview {
-    transition: none;
-  }
-  .project-preview-screen {
-    height: 100%;
-    object-fit: contain;
-  }
-  .project-preview-progress {
-    display: none;
-  }
-}

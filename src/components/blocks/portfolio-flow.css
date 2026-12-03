@@ -83,9 +83,7 @@
 }
 
 /* Below laptop width the gutter is too narrow: the path would cross content and artwork. */
-@media (max-width: 1100px),
-  (prefers-reduced-motion: reduce),
-  (forced-colors: active) {
+@media (max-width: 1100px), (forced-colors: active) {
   .portfolio-home > .portfolio-flow {
     display: none;
   }

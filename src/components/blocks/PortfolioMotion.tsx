@@ -46,7 +46,6 @@ export function PortfolioMotion({ children }: { children: ReactNode }) {
       const root = scope.current!;
       const overlay = dialog.current!;
       const content = root.querySelector<HTMLElement>(".motion-content")!;
-      const preference = window.matchMedia("(prefers-reduced-motion: reduce)");
       let pageMedia: ReturnType<typeof gsap.matchMedia> | undefined;
       let heroEntrance: gsap.core.Timeline | undefined;
       const reveals = new Map<HTMLElement, gsap.core.Tween>();
@@ -69,12 +68,10 @@ export function PortfolioMotion({ children }: { children: ReactNode }) {
           {
             desktop: "(min-width: 761px)",
             wide: "(min-width: 1101px)",
-            motion: "(prefers-reduced-motion: no-preference)",
           },
           (mediaContext) => {
-            if (!mediaContext.conditions?.motion) return;
-            const desktop = mediaContext.conditions.desktop;
-            const wide = mediaContext.conditions.wide;
+            const desktop = Boolean(mediaContext.conditions?.desktop);
+            const wide = Boolean(mediaContext.conditions?.wide);
             const hero = content.querySelector<HTMLElement>(".hero")!;
             const signatureEntry = content.querySelector<HTMLElement>(
               ".hero-signature-entry",
@@ -556,7 +553,7 @@ export function PortfolioMotion({ children }: { children: ReactNode }) {
       };
 
       const play = contextSafe(() => {
-        if (running || preference.matches) return;
+        if (running) return;
         previousFocus =
           document.activeElement instanceof HTMLElement
             ? document.activeElement
@@ -631,7 +628,6 @@ export function PortfolioMotion({ children }: { children: ReactNode }) {
           !seen &&
           !window.location.hash &&
           window.scrollY < 100 &&
-          !preference.matches &&
           !window.matchMedia("(forced-colors: active)").matches
         )
           play();
@@ -649,9 +645,6 @@ export function PortfolioMotion({ children }: { children: ReactNode }) {
       if (document.visibilityState === "visible") start();
       else document.addEventListener("visibilitychange", onVisible);
 
-      const onPreference = () => {
-        if (running) finish();
-      };
       // Focusing a link or card completes its entrance without waiting for scroll.
       const onFocus = contextSafe((event: FocusEvent) => {
         if (!(event.target instanceof Element)) return;
@@ -681,7 +674,6 @@ export function PortfolioMotion({ children }: { children: ReactNode }) {
       });
       content.addEventListener("focusin", onFocus);
       window.addEventListener(REPLAY_EVENT, play);
-      preference.addEventListener("change", onPreference);
       return () => {
         active = false;
         dismiss.current = () => {};
@@ -689,7 +681,6 @@ export function PortfolioMotion({ children }: { children: ReactNode }) {
         document.removeEventListener("visibilitychange", onVisible);
         content.removeEventListener("focusin", onFocus);
         window.removeEventListener(REPLAY_EVENT, play);
-        preference.removeEventListener("change", onPreference);
         if (running) {
           overlay.close();
           document.body.style.overflow = previousOverflow;

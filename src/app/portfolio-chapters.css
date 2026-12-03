@@ -651,12 +651,6 @@
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .pricing-teaser-list :is(.pricing-teaser-name, .pricing-teaser-price, svg) {
-    transition: none;
-  }
-}
-
 @media (forced-colors: active) {
   .process-chapter-form,
   .contact-chapter-form {

@@ -94,12 +94,10 @@
   }
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .spatial-carousel .carousel-side-button {
-    transition:
-      background-color 160ms ease,
-      border-color 160ms ease;
-  }
+.spatial-carousel .carousel-side-button {
+  transition:
+    background-color 160ms ease,
+    border-color 160ms ease;
 }
 
 /* Phones: the arrows leave the cards and flank the counter in one row under the stage. */

@@ -293,18 +293,18 @@
   text-wrap: pretty;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .cp-lane-lead {
-    animation: cp-draw 700ms cubic-bezier(0.3, 0.7, 0.2, 1) var(--delay) both;
-  }
-  .cp-lane-dot {
-    animation: cp-pop 420ms cubic-bezier(0.3, 1.4, 0.5, 1)
-      calc(var(--delay) + 520ms) both;
-  }
-  .cp-lane-range {
-    animation: cp-draw 1100ms cubic-bezier(0.2, 0.75, 0.2, 1)
-      calc(var(--delay) + 600ms) both;
-  }
+.cp-lane-lead {
+  animation: cp-draw 700ms cubic-bezier(0.3, 0.7, 0.2, 1) var(--delay) both;
+}
+
+.cp-lane-dot {
+  animation: cp-pop 420ms cubic-bezier(0.3, 1.4, 0.5, 1)
+    calc(var(--delay) + 520ms) both;
+}
+
+.cp-lane-range {
+  animation: cp-draw 1100ms cubic-bezier(0.2, 0.75, 0.2, 1)
+    calc(var(--delay) + 600ms) both;
 }
 @keyframes cp-draw {
   from {

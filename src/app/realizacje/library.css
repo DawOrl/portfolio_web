@@ -308,49 +308,53 @@
   }
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .library-closing a {
-    transition:
-      background-color 150ms ease,
-      border-color 150ms ease;
+.library-closing a {
+  transition:
+    background-color 150ms ease,
+    border-color 150ms ease;
+}
+
+.library-closing a svg {
+  transition: transform 200ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.library-closing a:hover svg {
+  transform: translate(2px, -2px);
+}
+
+/* Transform-only settle: the image is visible from the first frame (LCP). */
+
+.library-hero-art picture {
+  animation: library-fan-settle 1.4s cubic-bezier(0.16, 1, 0.3, 1) both;
+  transform-origin: 18% 82%;
+}
+
+@keyframes library-fan-settle {
+  from {
+    transform: translate3d(18px, 22px, 0) rotate(-3deg) scale(0.97);
   }
-  .library-closing a svg {
-    transition: transform 200ms cubic-bezier(0.23, 1, 0.32, 1);
-  }
-  .library-closing a:hover svg {
-    transform: translate(2px, -2px);
-  }
-  /* Transform-only settle: the image is visible from the first frame (LCP). */
-  .library-hero-art picture {
-    animation: library-fan-settle 1.4s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@supports (animation-timeline: view()) {
+  .library-hero-art img {
+    animation: library-fan-drift linear both;
+    animation-timeline: view();
+    animation-range: exit 0% exit 100%;
     transform-origin: 18% 82%;
   }
-  @keyframes library-fan-settle {
-    from {
-      transform: translate3d(18px, 22px, 0) rotate(-3deg) scale(0.97);
+  .library-closing-art img {
+    animation: library-frame-rise linear both;
+    animation-timeline: view();
+    animation-range: entry 0% cover 50%;
+  }
+  @keyframes library-fan-drift {
+    to {
+      transform: translate3d(0, -48px, 0) rotate(4deg);
     }
   }
-  @supports (animation-timeline: view()) {
-    .library-hero-art img {
-      animation: library-fan-drift linear both;
-      animation-timeline: view();
-      animation-range: exit 0% exit 100%;
-      transform-origin: 18% 82%;
-    }
-    .library-closing-art img {
-      animation: library-frame-rise linear both;
-      animation-timeline: view();
-      animation-range: entry 0% cover 50%;
-    }
-    @keyframes library-fan-drift {
-      to {
-        transform: translate3d(0, -48px, 0) rotate(4deg);
-      }
-    }
-    @keyframes library-frame-rise {
-      from {
-        transform: translate3d(0, 48px, 0) rotate(-5deg);
-      }
+  @keyframes library-frame-rise {
+    from {
+      transform: translate3d(0, 48px, 0) rotate(-5deg);
     }
   }
 }

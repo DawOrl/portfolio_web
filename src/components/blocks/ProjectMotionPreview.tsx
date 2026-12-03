@@ -26,8 +26,7 @@ export function ProjectMotionPreview({
     const image = screen.current!;
     const frame = viewport.current!;
     const line = progress.current!;
-    const preference = gsap.matchMedia();
-    preference.add("(prefers-reduced-motion: no-preference)", () => {
+    const preview = gsap.context(() => {
       let sequence: gsap.core.Timeline | undefined;
       const animate = () => {
         sequence?.kill();
@@ -53,7 +52,7 @@ export function ProjectMotionPreview({
         });
       };
     });
-    return () => preference.revert();
+    return () => preview.revert();
   }, [playing, ready]);
 
   return (

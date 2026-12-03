@@ -87,8 +87,7 @@ function ProjectDetailsPanel({
       panel.showModal();
       document.body.style.overflow = "hidden";
 
-      const preference = gsap.matchMedia(panel);
-      preference.add("(prefers-reduced-motion: no-preference)", () => {
+      const entrance = gsap.context(() => {
         const portrait = Boolean(origin?.portrait);
         gsap.from(
           portrait
@@ -157,10 +156,10 @@ function ProjectDetailsPanel({
         return () => {
           moving.hidden = true;
         };
-      });
+      }, panel);
 
       return () => {
-        preference.revert();
+        entrance.revert();
         panel.close();
         document.body.style.overflow = previousOverflow;
         if (returnFocus?.isConnected)

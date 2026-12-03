@@ -158,32 +158,33 @@
   }
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .desktop-nav a,
-  .nav-contact,
-  .menu-toggle,
-  .mobile-nav a {
-    transition:
-      color 160ms ease,
-      background-color 160ms ease,
-      border-color 160ms ease;
+.desktop-nav a,
+.nav-contact,
+.menu-toggle,
+.mobile-nav a {
+  transition:
+    color 160ms ease,
+    background-color 160ms ease,
+    border-color 160ms ease;
+}
+
+.desktop-nav a::after,
+.menu-toggle-icon i {
+  transition: transform 180ms ease;
+}
+
+.mobile-nav:not([hidden]) {
+  animation: nav-panel-enter 180ms ease-out;
+}
+
+@keyframes nav-panel-enter {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
   }
-  .desktop-nav a::after,
-  .menu-toggle-icon i {
-    transition: transform 180ms ease;
-  }
-  .mobile-nav:not([hidden]) {
-    animation: nav-panel-enter 180ms ease-out;
-  }
-  @keyframes nav-panel-enter {
-    from {
-      opacity: 0;
-      transform: translateY(-4px);
-    }
-    to {
-      opacity: 1;
-      transform: translateY(0);
-    }
+  to {
+    opacity: 1;
+    transform: translateY(0);
   }
 }
 

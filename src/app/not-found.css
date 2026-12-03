@@ -227,42 +227,47 @@
   }
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .nf-routes a,
-  .nf-latest-card h2 {
-    transition:
-      color 150ms ease,
-      background-color 150ms ease,
-      border-color 150ms ease;
+.nf-routes a,
+.nf-latest-card h2 {
+  transition:
+    color 150ms ease,
+    background-color 150ms ease,
+    border-color 150ms ease;
+}
+
+.nf-routes a > svg,
+.nf-latest-arrow {
+  transition: transform 200ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.nf-routes a:hover > svg,
+.nf-latest-card:hover .nf-latest-arrow {
+  transform: translate(2px, -2px);
+}
+
+/* The snapped-off piece keeps drifting in the gap it left. */
+
+.nf-fragment {
+  animation: nf-fragment-drift 5.6s ease-in-out infinite alternate;
+  transform-origin: 50% 67%;
+}
+
+.nf-art .nf-layer:first-of-type {
+  animation: nf-links-settle 1.4s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes nf-fragment-drift {
+  from {
+    transform: translate3d(0.6%, -1.2%, 0) rotate(2deg);
   }
-  .nf-routes a > svg,
-  .nf-latest-arrow {
-    transition: transform 200ms cubic-bezier(0.23, 1, 0.32, 1);
+  to {
+    transform: translate3d(-1%, 2%, 0) rotate(-5deg);
   }
-  .nf-routes a:hover > svg,
-  .nf-latest-card:hover .nf-latest-arrow {
-    transform: translate(2px, -2px);
-  }
-  /* The snapped-off piece keeps drifting in the gap it left. */
-  .nf-fragment {
-    animation: nf-fragment-drift 5.6s ease-in-out infinite alternate;
-    transform-origin: 50% 67%;
-  }
-  .nf-art .nf-layer:first-of-type {
-    animation: nf-links-settle 1.4s cubic-bezier(0.16, 1, 0.3, 1) both;
-  }
-  @keyframes nf-fragment-drift {
-    from {
-      transform: translate3d(0.6%, -1.2%, 0) rotate(2deg);
-    }
-    to {
-      transform: translate3d(-1%, 2%, 0) rotate(-5deg);
-    }
-  }
-  @keyframes nf-links-settle {
-    from {
-      transform: translate3d(-1.5%, 0, 0);
-    }
+}
+
+@keyframes nf-links-settle {
+  from {
+    transform: translate3d(-1.5%, 0, 0);
   }
 }
 

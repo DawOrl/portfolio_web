@@ -100,10 +100,7 @@ export function ProjectJourneyProvider({ children }: { children: ReactNode }) {
           }
           const url = `/realizacje/${project.slug}`;
           focusTarget = url;
-          if (
-            !source ||
-            window.matchMedia("(prefers-reduced-motion: reduce)").matches
-          ) {
+          if (!source) {
             router.push(url);
             return;
           }

@@ -83,22 +83,20 @@
   height: 100%;
   object-fit: contain;
 }
-@media (prefers-reduced-motion: no-preference) {
-  .privacy-hero-art picture {
-    animation: privacy-lock-settle 1.3s cubic-bezier(0.16, 1, 0.3, 1) both;
+.privacy-hero-art picture {
+  animation: privacy-lock-settle 1.3s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+.privacy-dial {
+  animation: privacy-dial-turn 1.8s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+@keyframes privacy-lock-settle {
+  from {
+    transform: translate3d(0, 18px, 0) rotate(-4deg);
   }
-  .privacy-dial {
-    animation: privacy-dial-turn 1.8s cubic-bezier(0.16, 1, 0.3, 1) both;
-  }
-  @keyframes privacy-lock-settle {
-    from {
-      transform: translate3d(0, 18px, 0) rotate(-4deg);
-    }
-  }
-  @keyframes privacy-dial-turn {
-    from {
-      transform: rotate(-40deg);
-    }
+}
+@keyframes privacy-dial-turn {
+  from {
+    transform: rotate(-40deg);
   }
 }
 .privacy-page .privacy-eyebrow {

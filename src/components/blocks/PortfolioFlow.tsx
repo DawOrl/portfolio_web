@@ -68,164 +68,161 @@ export function PortfolioFlow() {
       );
       const media = gsap.matchMedia(root);
 
-      media.add(
-        "(min-width: 1101px) and (prefers-reduced-motion: no-preference) and (forced-colors: none)",
-        () => {
-          let alive = true;
-          let frame = 0;
-          let measuredHeight = 0;
-          let measuredWidth = 0;
-          let length = 1;
-          let direction = 1;
-          let samples: FlowPoint[] = [];
-          let nodes: FlowPoint[] = [];
-          let activeStop = -2;
-          const progress = { value: 0 };
+      media.add("(min-width: 1101px) and (forced-colors: none)", () => {
+        let alive = true;
+        let frame = 0;
+        let measuredHeight = 0;
+        let measuredWidth = 0;
+        let length = 1;
+        let direction = 1;
+        let samples: FlowPoint[] = [];
+        let nodes: FlowPoint[] = [];
+        let activeStop = -2;
+        const progress = { value: 0 };
 
-          const render = () => {
-            if (!samples.length) return;
-            const value = gsap.utils.clamp(0, 1, progress.value);
-            const distance = value * length;
-            const sample = value * (samples.length - 1);
-            const index = Math.min(samples.length - 2, Math.floor(sample));
-            const mix = sample - index;
-            const start = samples[index];
-            const end = samples[index + 1];
-            const x = start.x + (end.x - start.x) * mix;
-            const y = start.y + (end.y - start.y) * mix;
-            const angle =
-              (Math.atan2(end.y - start.y, end.x - start.x) * 180) / Math.PI -
-              90 +
-              (direction < 0 ? 180 : 0);
-            const tail = Math.min(44, distance);
+        const render = () => {
+          if (!samples.length) return;
+          const value = gsap.utils.clamp(0, 1, progress.value);
+          const distance = value * length;
+          const sample = value * (samples.length - 1);
+          const index = Math.min(samples.length - 2, Math.floor(sample));
+          const mix = sample - index;
+          const start = samples[index];
+          const end = samples[index + 1];
+          const x = start.x + (end.x - start.x) * mix;
+          const y = start.y + (end.y - start.y) * mix;
+          const angle =
+            (Math.atan2(end.y - start.y, end.x - start.x) * 180) / Math.PI -
+            90 +
+            (direction < 0 ? 180 : 0);
+          const tail = Math.min(44, distance);
 
-            drawn.style.strokeDashoffset = String(length - distance);
-            lead.style.strokeDasharray = `${tail} ${length}`;
-            lead.style.strokeDashoffset = String(-Math.max(0, distance - tail));
-            marker.setAttribute(
-              "transform",
-              `translate(${x} ${y}) rotate(${angle})`,
+          drawn.style.strokeDashoffset = String(length - distance);
+          lead.style.strokeDasharray = `${tail} ${length}`;
+          lead.style.strokeDashoffset = String(-Math.max(0, distance - tail));
+          marker.setAttribute(
+            "transform",
+            `translate(${x} ${y}) rotate(${angle})`,
+          );
+
+          let current = -1;
+          for (let stop = 0; stop < nodes.length; stop++) {
+            if (nodes[stop].y <= y + 2) current = stop;
+          }
+          if (current !== activeStop) {
+            activeStop = current;
+            stops.forEach((stop, stopIndex) => {
+              stop.dataset.state =
+                stopIndex === current
+                  ? "current"
+                  : stopIndex < current
+                    ? "passed"
+                    : "upcoming";
+            });
+          }
+        };
+
+        const measure = () => {
+          // Batch layout reads before SVG writes; scroll updates only use cached points.
+          const height = main.clientHeight;
+          const width = root.clientWidth;
+          const center = width / 2;
+          const bend = Math.min(7, width * 0.2);
+          const end = Math.max(48, height - 32);
+          const anchors = chapters
+            .map((selector) => main.querySelector<HTMLElement>(selector))
+            .map((section, index) => {
+              if (!section) return null;
+              return {
+                x: center + (index % 2 === 0 ? -bend : bend),
+                y: Math.min(end - 24, chapterTop(section, main) + 48),
+              };
+            })
+            .filter((point): point is FlowPoint => point !== null)
+            .sort((first, second) => first.y - second.y)
+            .filter((point, index, points) =>
+              index === 0 ? point.y > 24 : point.y - points[index - 1].y > 48,
             );
 
-            let current = -1;
-            for (let stop = 0; stop < nodes.length; stop++) {
-              if (nodes[stop].y <= y + 2) current = stop;
+          measuredHeight = height;
+          measuredWidth = main.clientWidth;
+          nodes = anchors;
+          activeStop = -2;
+          const path = connectChapters([
+            { x: center, y: 24 },
+            ...anchors,
+            { x: center, y: end },
+          ]);
+          svg.setAttribute("viewBox", `0 0 ${width} ${height}`);
+          [track, drawn, lead].forEach((element) =>
+            element.setAttribute("d", path),
+          );
+          stops.forEach((stop, index) => {
+            const node = anchors[index];
+            stop.style.display = node ? "" : "none";
+            if (node) {
+              stop.setAttribute("cx", String(node.x));
+              stop.setAttribute("cy", String(node.y));
             }
-            if (current !== activeStop) {
-              activeStop = current;
-              stops.forEach((stop, stopIndex) => {
-                stop.dataset.state =
-                  stopIndex === current
-                    ? "current"
-                    : stopIndex < current
-                      ? "passed"
-                      : "upcoming";
-              });
-            }
-          };
+          });
 
-          const measure = () => {
-            // Batch layout reads before SVG writes; scroll updates only use cached points.
-            const height = main.clientHeight;
-            const width = root.clientWidth;
-            const center = width / 2;
-            const bend = Math.min(7, width * 0.2);
-            const end = Math.max(48, height - 32);
-            const anchors = chapters
-              .map((selector) => main.querySelector<HTMLElement>(selector))
-              .map((section, index) => {
-                if (!section) return null;
-                return {
-                  x: center + (index % 2 === 0 ? -bend : bend),
-                  y: Math.min(end - 24, chapterTop(section, main) + 48),
-                };
-              })
-              .filter((point): point is FlowPoint => point !== null)
-              .sort((first, second) => first.y - second.y)
-              .filter((point, index, points) =>
-                index === 0 ? point.y > 24 : point.y - points[index - 1].y > 48,
-              );
+          length = track.getTotalLength();
+          drawn.style.strokeDasharray = String(length);
+          samples = Array.from({ length: 257 }, (_, index) => {
+            const point = track.getPointAtLength((length * index) / 256);
+            return { x: point.x, y: point.y };
+          });
+          render();
+          root.dataset.ready = "true";
+        };
 
-            measuredHeight = height;
-            measuredWidth = main.clientWidth;
-            nodes = anchors;
-            activeStop = -2;
-            const path = connectChapters([
-              { x: center, y: 24 },
-              ...anchors,
-              { x: center, y: end },
-            ]);
-            svg.setAttribute("viewBox", `0 0 ${width} ${height}`);
-            [track, drawn, lead].forEach((element) =>
-              element.setAttribute("d", path),
-            );
-            stops.forEach((stop, index) => {
-              const node = anchors[index];
-              stop.style.display = node ? "" : "none";
-              if (node) {
-                stop.setAttribute("cx", String(node.x));
-                stop.setAttribute("cy", String(node.y));
-              }
-            });
+        const refresh = () => {
+          if (frame || !alive) return;
+          frame = requestAnimationFrame(() => {
+            frame = 0;
+            if (alive) ScrollTrigger.refresh();
+          });
+        };
 
-            length = track.getTotalLength();
-            drawn.style.strokeDasharray = String(length);
-            samples = Array.from({ length: 257 }, (_, index) => {
-              const point = track.getPointAtLength((length * index) / 256);
-              return { x: point.x, y: point.y };
-            });
-            render();
-            root.dataset.ready = "true";
-          };
-
-          const refresh = () => {
-            if (frame || !alive) return;
-            frame = requestAnimationFrame(() => {
-              frame = 0;
-              if (alive) ScrollTrigger.refresh();
-            });
-          };
-
-          measure();
-          gsap.to(progress, {
-            value: 1,
-            ease: "none",
-            onUpdate: render,
-            scrollTrigger: {
-              trigger: main,
-              start: "top 55%",
-              end: "bottom 55%",
-              scrub: 0.18,
-              refreshPriority: -1,
-              invalidateOnRefresh: true,
-              onUpdate: (self) => {
-                direction = self.direction;
-              },
-              onRefresh: measure,
+        measure();
+        gsap.to(progress, {
+          value: 1,
+          ease: "none",
+          onUpdate: render,
+          scrollTrigger: {
+            trigger: main,
+            start: "top 55%",
+            end: "bottom 55%",
+            scrub: 0.18,
+            refreshPriority: -1,
+            invalidateOnRefresh: true,
+            onUpdate: (self) => {
+              direction = self.direction;
             },
-          });
+            onRefresh: measure,
+          },
+        });
 
-          const observer = new ResizeObserver(() => {
-            if (
-              main.clientHeight !== measuredHeight ||
-              main.clientWidth !== measuredWidth
-            ) {
-              refresh();
-            }
-          });
-          observer.observe(main);
-          void document.fonts.ready.then(() => {
-            if (alive) refresh();
-          });
+        const observer = new ResizeObserver(() => {
+          if (
+            main.clientHeight !== measuredHeight ||
+            main.clientWidth !== measuredWidth
+          ) {
+            refresh();
+          }
+        });
+        observer.observe(main);
+        void document.fonts.ready.then(() => {
+          if (alive) refresh();
+        });
 
-          return () => {
-            alive = false;
-            observer.disconnect();
-            cancelAnimationFrame(frame);
-            delete root.dataset.ready;
-          };
-        },
-      );
+        return () => {
+          alive = false;
+          observer.disconnect();
+          cancelAnimationFrame(frame);
+          delete root.dataset.ready;
+        };
+      });
 
       return () => media.revert();
     },

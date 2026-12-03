@@ -266,14 +266,3 @@ html.intro-pending body::after {
     bottom: 64px;
   }
 }
-@media (prefers-reduced-motion: reduce) {
-  .portfolio-intro,
-  .intro-replay {
-    display: none !important;
-    font-size: var(--type-ui);
-    line-height: var(--leading-ui);
-    font-weight: var(--weight-ui);
-    letter-spacing: 0;
-    text-transform: none;
-  }
-}

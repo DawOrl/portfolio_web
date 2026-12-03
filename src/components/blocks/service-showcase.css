@@ -160,10 +160,3 @@
     color: var(--accent-cool);
   }
 }
-@media (prefers-reduced-motion: reduce) {
-  .service-study-art,
-  .service-showcase .service-row h3,
-  .service-showcase .service-row::before {
-    transition: none;
-  }
-}

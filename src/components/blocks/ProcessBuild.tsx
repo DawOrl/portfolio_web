@@ -164,7 +164,6 @@ export function ProcessBuild() {
       media.add(
         {
           desktop: "(min-width: 1024px)",
-          motion: "(prefers-reduced-motion: no-preference)",
           all: "all",
         },
         (context) => {
@@ -177,7 +176,7 @@ export function ProcessBuild() {
           chooseStage.current = updateStage;
           updateStage(2);
 
-          if (context.conditions?.desktop && context.conditions.motion) {
+          if (context.conditions?.desktop) {
             root.dataset.scrub = "true";
             const timeline = gsap.timeline({
               defaults: { ease: "power2.out" },
@@ -253,16 +252,14 @@ export function ProcessBuild() {
             };
           }
 
-          if (context.conditions?.motion) {
-            gsap.from(".process-build-devices", {
-              y: 22,
-              autoAlpha: 0.45,
-              duration: 0.7,
-              ease: "power3.out",
-              clearProps: "transform,opacity,visibility",
-              scrollTrigger: { trigger: root, start: "top 85%", once: true },
-            });
-          }
+          gsap.from(".process-build-devices", {
+            y: 22,
+            autoAlpha: 0.45,
+            duration: 0.7,
+            ease: "power3.out",
+            clearProps: "transform,opacity,visibility",
+            scrollTrigger: { trigger: root, start: "top 85%", once: true },
+          });
         },
       );
 

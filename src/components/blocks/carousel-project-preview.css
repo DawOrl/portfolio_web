@@ -237,16 +237,14 @@
   }
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .carousel-detail-close,
-  .carousel-detail-link {
-    transition:
-      background-color 160ms ease,
-      border-color 160ms ease;
-    font-size: var(--type-ui);
-    line-height: var(--leading-ui);
-    font-weight: var(--weight-ui);
-  }
+.carousel-detail-close,
+.carousel-detail-link {
+  transition:
+    background-color 160ms ease,
+    border-color 160ms ease;
+  font-size: var(--type-ui);
+  line-height: var(--leading-ui);
+  font-weight: var(--weight-ui);
 }
 
 @media (max-width: 600px) {

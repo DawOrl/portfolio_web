@@ -26,6 +26,9 @@ Single-page **services landing page** built with **Next.js 16 (App Router) + Rea
 - **SEO:** `src/app/robots.ts` + `sitemap.ts` (use `SITE_URL` from `src/lib/site.ts`, overridable via `NEXT_PUBLIC_SITE_URL`); rich metadata + `ProfessionalService` JSON-LD live in `layout.tsx`. No OG image asset yet (next/og default font drops Polish glyphs — add a static `public/og.png` instead).
 - **`Aurora`** — the page background: soft blurred amber/rose glow blobs (`bg-primary`/`#f43f5e`) drifting via CSS `@keyframes aurora-*` in `globals.css`, fixed behind everything in `page.tsx`, with `motion-reduce:animate-none`. Replaced the old `Squares` grid (the `Squares.jsx`/`blocks/Squares.tsx` canvas files remain in the repo but are no longer used).
 
+### Motion ignores the OS "Reduce motion" setting (on purpose)
+Since 2026-12-03 the live site always animates, even when macOS/iOS "Reduce motion" (`prefers-reduced-motion: reduce`) is on: Dawid's call after a friend on a Mac saw a static page. Live code has no `prefers-reduced-motion` media queries, `useReducedMotion` or `matchMedia` checks; don't add them back without asking him. To restore the accessibility behaviour, revert the commit "Play animations even when macOS Reduce Motion is on". Older unused components (`Hero`, `Reveal`, `Aurora`...) still contain the old checks.
+
 ### Flexbox text-wrap gotcha
 In a column flex with `items-center`, a text element with **no `max-width`** takes its `max-content` width and overflows on mobile. Headings/paragraphs in such columns must carry a width cap (`max-w-full`/`max-w-xl`). This bit the Hero headline during the rebuild.
 

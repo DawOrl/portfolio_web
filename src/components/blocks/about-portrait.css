@@ -285,11 +285,6 @@
     padding-top: 38px;
   }
 }
-@media (prefers-reduced-motion: reduce) {
-  .about-portrait-tabs > * {
-    transition: none;
-  }
-}
 @media (forced-colors: active) {
   .about-portrait-stage::before,
   .about-portrait-stage::after {
